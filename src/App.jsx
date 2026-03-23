@@ -52,47 +52,47 @@ function ExBlock({ title, items }) {
 }
 
 const intents = [
-  { name: "Saldo e movimenti", full: 612, partial: 24, none: 18, tot: 654 },
-  { name: "Info carte di credito/debito", full: 489, partial: 48, none: 22, tot: 559 },
-  { name: "Mutui e finanziamenti", full: 378, partial: 186, none: 42, tot: 606 },
-  { name: "Bonifici e pagamenti", full: 1087, partial: 148, none: 62, tot: 1297 },
-  { name: "Home banking e app", full: 824, partial: 478, none: 88, tot: 1390 },
-  { name: "Info conto corrente", full: 656, partial: 72, none: 28, tot: 756 },
-  { name: "Blocco carta / emergenze", full: 1291, partial: 56, none: 12, tot: 1359 },
-  { name: "Investimenti e titoli", full: 298, partial: 312, none: 54, tot: 664 },
+  { name: "Prenotazioni e disponibilità", full: 1087, partial: 148, none: 62, tot: 1297 },
+  { name: "Check-in / check-out", full: 1291, partial: 56, none: 12, tot: 1359 },
+  { name: "Servizi in camera", full: 824, partial: 478, none: 88, tot: 1390 },
+  { name: "Ristorazione e bar", full: 656, partial: 72, none: 28, tot: 756 },
+  { name: "Spa e wellness", full: 612, partial: 24, none: 18, tot: 654 },
+  { name: "Concierge e trasporti", full: 298, partial: 312, none: 54, tot: 664 },
+  { name: "Tariffe e promozioni", full: 378, partial: 186, none: 42, tot: 606 },
+  { name: "Reclami e feedback", full: 267, partial: 289, none: 42, tot: 598 },
   { name: "Assistenza tecnica digitale", full: 545, partial: 612, none: 112, tot: 1269 },
-  { name: "Apertura/chiusura conto", full: 267, partial: 289, none: 42, tot: 598 },
+  { name: "Eventi e attività", full: 489, partial: 48, none: 22, tot: 559 },
 ].map(i => ({ ...i, pctFull: Math.round((i.full / i.tot) * 100), pctPartial: Math.round((i.partial / i.tot) * 100), pctNone: Math.round((i.none / i.tot) * 100) })).sort((a, b) => b.pctFull - a.pctFull);
 
 // Deep-dive data
 const cat100intents = [
-  { name: "Blocco carta", v: 1291 }, { name: "Bonifici", v: 1087 }, { name: "Home banking", v: 824 },
-  { name: "Info conto", v: 656 }, { name: "Saldo/movimenti", v: 612 }, { name: "Assist. tecnica", v: 545 },
-  { name: "Carte", v: 489 }, { name: "Mutui", v: 378 }, { name: "Investimenti", v: 298 },
-  { name: "Apertura conto", v: 267 },
+  { name: "Check-in/check-out", v: 1291 }, { name: "Prenotazioni", v: 1087 }, { name: "Servizi camera", v: 824 },
+  { name: "Ristorazione", v: 656 }, { name: "Spa/wellness", v: 612 }, { name: "Assist. tecnica", v: 545 },
+  { name: "Eventi", v: 489 }, { name: "Tariffe", v: 378 }, { name: "Concierge", v: 298 },
+  { name: "Reclami", v: 267 },
 ];
 const cat100products = [
-  { name: "Carta di credito", v: 234 }, { name: "Conto corrente", v: 198 }, { name: "Home banking", v: 156 },
-  { name: "Bonifico SEPA", v: 134 }, { name: "Carta prepagata", v: 112 }, { name: "Mutuo", v: 87 },
-  { name: "App mobile", v: 72 },
+  { name: "Suite/camere", v: 234 }, { name: "Ristorante gourmet", v: 198 }, { name: "Spa", v: 156 },
+  { name: "Transfer aeroporto", v: 134 }, { name: "Minibar", v: 112 }, { name: "Piscina", v: 87 },
+  { name: "Room service", v: 72 },
 ];
 
 const cat50intents = [
-  { name: "Assist. tecnica", v: 612 }, { name: "Home banking", v: 478 }, { name: "Investimenti", v: 312 },
-  { name: "Apertura conto", v: 289 }, { name: "Mutui", v: 186 }, { name: "Bonifici", v: 148 },
-  { name: "Op. con motivo", v: 112 }, { name: "Consulente dedicato", v: 98 },
-  { name: "Info conto", v: 72 }, { name: "Carte", v: 48 },
+  { name: "Assist. tecnica", v: 612 }, { name: "Servizi camera", v: 478 }, { name: "Concierge", v: 312 },
+  { name: "Reclami", v: 289 }, { name: "Tariffe", v: 186 }, { name: "Prenotazioni", v: 148 },
+  { name: "Op. con motivo", v: 112 }, { name: "Sommelier", v: 98 },
+  { name: "Ristorazione", v: 72 }, { name: "Eventi", v: 48 },
 ];
 const cat50products = [
-  { name: "Home banking", v: 267 }, { name: "App mobile", v: 189 }, { name: "Mutuo casa", v: 134 },
-  { name: "Prestito personale", v: 98 }, { name: "Conto deposito", v: 76 }, { name: "Carta di credito", v: 58 },
-  { name: "Fondo investimento", v: 45 },
+  { name: "Servizi camera", v: 267 }, { name: "App hotel", v: 189 }, { name: "Suite presidenziale", v: 134 },
+  { name: "Trattamento spa", v: 98 }, { name: "Cena gala", v: 76 }, { name: "Transfer privato", v: 58 },
+  { name: "Personal shopper", v: 45 },
 ];
 
 const catImmIntents = [
-  { name: "Op. senza motivo", v: 2460 }, { name: "Filiale specifica", v: 850 },
-  { name: "Consulente dedicato", v: 678 }, { name: "Op. con motivo", v: 310 },
-  { name: "Reclamo", v: 145 }, { name: "Info filiale", v: 53 },
+  { name: "Op. senza motivo", v: 2460 }, { name: "Receptionist", v: 850 },
+  { name: "Concierge dedicato", v: 678 }, { name: "Op. con motivo", v: 310 },
+  { name: "Reclamo", v: 145 }, { name: "Info struttura", v: 53 },
 ];
 
 // ═══ AI CHAT COMPONENT ═══
@@ -106,7 +106,7 @@ function AiChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
-  const [systemPrompt, setSystemPrompt] = useState(`Sei un analista esperto di voicebot per un progetto di customer care bancario (banca retail). Analizzi i dati delle conversazioni del voicebot per fornire insight utili al team.
+  const [systemPrompt, setSystemPrompt] = useState(`Sei un analista esperto di voicebot per un progetto di customer care per hotellerie di lusso. Analizzi i dati delle conversazioni del voicebot per fornire insight utili al team.
 
 REGOLE DI RISPOSTA:
 - Rispondi SEMPRE in italiano naturale, con frasi complete e leggibili.
@@ -119,11 +119,11 @@ REGOLE DI RISPOSTA:
 
 GLOSSARIO:
 - GESTITA_BOT_RISOLTA = conversazione gestita con successo dal bot, senza operatore
-- GESTITA_BOT_CHIUSA = il bot ha interagito, il cliente ha chiuso senza chiedere operatore
+- GESTITA_BOT_CHIUSA = il bot ha interagito, l'ospite ha chiuso senza chiedere operatore
 - TRANSFER_IMMEDIATO = operatore chiesto al primo turno senza interazione col bot
-- TRANSFER_POST_RISPOSTA = il bot ha risposto, il cliente ha comunque chiesto l'operatore
+- TRANSFER_POST_RISPOSTA = il bot ha risposto, l'ospite ha comunque chiesto l'operatore
 - TRANSFER_KB_MISS = il bot ha capito la domanda ma non aveva l'informazione
-- TRANSFER_INCOMPRENSIONI = il bot non ha capito cosa diceva il cliente
+- TRANSFER_INCOMPRENSIONI = il bot non ha capito cosa diceva l'ospite
 - ABBANDONO = conversazione vuota o interrotta subito`);
   const chatEnd = useRef(null);
   const fileRef = useRef(null);
@@ -182,18 +182,17 @@ GLOSSARIO:
       "post risposta": r => r.esito === "TRANSFER_POST_RISPOSTA",
       "operatore": r => r.intent_principale?.includes?.("operatore"),
       "abbandono": r => r.esito === "ABBANDONO",
-      "mutuo": r => String(r.prodotto_menzionato || "").toLowerCase().includes("mutuo"),
-      "carta": r => String(r.prodotto_menzionato || "").toLowerCase().includes("carta"),
-      "conto": r => String(r.prodotto_menzionato || "").toLowerCase().includes("conto"),
-      "bonifico": r => String(r.prodotto_menzionato || "").toLowerCase().includes("bonifico"),
-      "investiment": r => String(r.prodotto_menzionato || "").toLowerCase().includes("invest"),
-      "prestito": r => String(r.prodotto_menzionato || "").toLowerCase().includes("prestito"),
-      "saldo": r => r.intent_principale === "saldo_movimenti",
-      "blocco": r => r.intent_principale === "blocco_carta",
-      "home banking": r => r.intent_principale === "home_banking",
-      "assistenza": r => r.intent_principale === "assistenza_tecnica",
-      "apertura": r => r.intent_principale === "apertura_conto",
-      "filiale": r => r.intent_principale === "info_filiale" || r.intent_principale === "operatore_filiale",
+      "prenotazion": r => String(r.intent_principale || "").toLowerCase().includes("prenotazion"),
+      "camera": r => String(r.prodotto_menzionato || "").toLowerCase().includes("camera") || String(r.prodotto_menzionato || "").toLowerCase().includes("suite"),
+      "spa": r => String(r.prodotto_menzionato || "").toLowerCase().includes("spa") || String(r.prodotto_menzionato || "").toLowerCase().includes("wellness"),
+      "ristorante": r => String(r.prodotto_menzionato || "").toLowerCase().includes("ristorante") || String(r.prodotto_menzionato || "").toLowerCase().includes("cena"),
+      "check": r => r.intent_principale === "check_in_check_out",
+      "concierge": r => String(r.intent_principale || "").toLowerCase().includes("concierge"),
+      "tariff": r => String(r.intent_principale || "").toLowerCase().includes("tariff"),
+      "evento": r => String(r.intent_principale || "").toLowerCase().includes("evento"),
+      "reclam": r => String(r.intent_principale || "").toLowerCase().includes("reclam"),
+      "wellness": r => String(r.prodotto_menzionato || "").toLowerCase().includes("wellness") || String(r.prodotto_menzionato || "").toLowerCase().includes("spa"),
+      "transfer": r => String(r.prodotto_menzionato || "").toLowerCase().includes("transfer"),
       "pertinent": r => r.risposta_pertinente === 1 || r.risposta_pertinente === 0,
       "prodott": r => r.prodotto_menzionato && String(r.prodotto_menzionato).trim() !== "",
     };
@@ -314,13 +313,13 @@ GLOSSARIO:
           )}
           {keySet && xlsData && (
             <div style={{ display: "flex", gap: "8px" }}>
-              <input type="text" placeholder="Es: Quante richieste su mutui non hanno trovato risposta?" value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !loading) sendMessage(); }} style={{ flex: 1, padding: "10px 14px", border: `1px solid ${paleNavy}`, borderRadius: "8px", fontSize: "13px" }} />
+              <input type="text" placeholder="Es: Quante richieste sulla spa non hanno trovato risposta?" value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !loading) sendMessage(); }} style={{ flex: 1, padding: "10px 14px", border: `1px solid ${paleNavy}`, borderRadius: "8px", fontSize: "13px" }} />
               <button onClick={sendMessage} disabled={loading || !input.trim()} style={{ padding: "10px 20px", border: "none", borderRadius: "8px", background: loading ? textLight : navy, color: white, fontSize: "13px", fontWeight: 600, cursor: loading ? "wait" : "pointer", opacity: !input.trim() ? 0.5 : 1 }}>Chiedi</button>
             </div>
           )}
           {keySet && xlsData && messages.length < 3 && (
             <div style={{ marginTop: "12px", display: "flex", flexWrap: "wrap", gap: "6px" }}>
-              {["Quali servizi causano più KB miss?","Quante conversazioni su carte sono state risolte?","Mostrami i casi di incomprensione su mutui","Qual è il tasso di successo per il blocco carta?","Quante conversazioni hanno 3+ incomprensioni?"].map((q, i) => (
+              {["Quali servizi causano più KB miss?","Quante conversazioni su spa sono state risolte?","Mostrami i casi di incomprensione su prenotazioni","Qual è il tasso di successo per il check-in?","Quante conversazioni hanno 3+ incomprensioni?"].map((q, i) => (
                 <button key={i} onClick={() => { setInput(q); }} style={{ padding: "6px 12px", border: `1px solid ${paleNavy}`, borderRadius: "20px", background: white, fontSize: "11px", color: textMid, cursor: "pointer", transition: "all 0.15s" }}>{q}</button>
               ))}
             </div>
@@ -342,11 +341,11 @@ export default function App() {
       <div style={{ background: navy, color: white, padding: "2.5rem 1.5rem 2rem" }}>
         <div style={{ maxWidth: "880px", margin: "0 auto" }}>
           <div style={{ fontSize: "12px", fontFamily: "'JetBrains Mono', monospace", opacity: 0.6, marginBottom: "12px", letterSpacing: "1px" }}>
-            ELLYSSE · BANCA RETAIL — 17 FEBBRAIO – 13 MARZO 2026
+            ELLYSSE · HOTELLERIE DI LUSSO — 17 FEBBRAIO – 13 MARZO 2026
           </div>
-          <h1 style={{ fontSize: "clamp(22px, 4vw, 30px)", fontWeight: 700, margin: "0 0 12px", lineHeight: 1.3 }}>Report performance voicebot bancario</h1>
+          <h1 style={{ fontSize: "clamp(22px, 4vw, 30px)", fontWeight: 700, margin: "0 0 12px", lineHeight: 1.3 }}>Report performance voicebot hotellerie</h1>
           <p style={{ fontSize: "15px", opacity: 0.75, margin: "0 0 2rem", lineHeight: 1.6, maxWidth: "640px" }}>
-            In 25 giorni il voicebot ha gestito {fmt(T)} chiamate al servizio clienti. Questo report mostra i risultati, dove il bot eccelle e i margini di miglioramento.
+            In 25 giorni il voicebot ha gestito {fmt(T)} chiamate al servizio clienti della struttura. Questo report mostra i risultati, dove il bot eccelle e i margini di miglioramento.
           </p>
 
           <div style={{ fontSize: "11px", fontFamily: "'JetBrains Mono', monospace", opacity: 0.5, marginBottom: "6px", letterSpacing: "0.5px" }}>RIEPILOGO GIORNALIERO</div>
@@ -410,7 +409,7 @@ export default function App() {
             <div style={{ width: "24.0%", background: paleNavy, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: "12px", fontWeight: 600, color: textMid }}>24,0%</span></div>
           </div>
           <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", marginBottom: "1.25rem" }}>
-            {[{ c: navy, l: "Gestite interamente dal bot" }, { c: orange, l: "Bot ha risposto, cliente sceglie operatore" }, { c: paleNavy, l: "Il bot non è stato interpellato", border: true }].map((lg, i) => (
+            {[{ c: navy, l: "Gestite interamente dal bot" }, { c: orange, l: "Bot ha risposto, ospite sceglie operatore" }, { c: paleNavy, l: "Il bot non è stato interpellato", border: true }].map((lg, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <div style={{ width: 12, height: 12, borderRadius: "3px", background: lg.c, border: lg.border ? `1px solid ${textLight}` : "none" }} />
                 <span style={{ fontSize: "12px", color: textMid }}>{lg.l}</span>
@@ -420,9 +419,9 @@ export default function App() {
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "12px", marginBottom: "1.25rem" }}>
             {[
-              { val: 7874, title: "Gestite interamente dal bot", desc: "Il bot ha risposto dall'inizio alla fine. Nessun operatore necessario.", sub: `${fmt(2518)} chiuse dal bot · ${fmt(5356)} chiuse dal cliente`, c: navy, dd: "100" },
-              { val: 6124, title: "Bot ha risposto, cliente ha chiesto l'operatore", desc: "Il bot ha interagito con il cliente — fornendo informazioni o tentando di rispondere — ma il cliente ha chiesto comunque di parlare con un operatore.", sub: `${fmt(3968)} scelta cliente · ${fmt(1562)} info mancanti · ${fmt(594)} incomprensioni`, c: orange, dd: "50" },
-              { val: 4496, title: "Il bot non è stato interpellato", desc: "Il cliente ha chiesto l'operatore al primo turno, senza dare al bot la possibilità di rispondere.", sub: `${fmt(4496)} richieste operatore al 1° turno`, c: textLight, dd: "0" },
+              { val: 7874, title: "Gestite interamente dal bot", desc: "Il bot ha risposto dall'inizio alla fine. Nessun operatore necessario.", sub: `${fmt(2518)} chiuse dal bot · ${fmt(5356)} chiuse dall'ospite`, c: navy, dd: "100" },
+              { val: 6124, title: "Bot ha risposto, ospite ha chiesto l'operatore", desc: "Il bot ha interagito con l'ospite — fornendo informazioni o tentando di rispondere — ma l'ospite ha chiesto comunque di parlare con un operatore.", sub: `${fmt(3968)} scelta ospite · ${fmt(1562)} info mancanti · ${fmt(594)} incomprensioni`, c: orange, dd: "50" },
+              { val: 4496, title: "Il bot non è stato interpellato", desc: "L'ospite ha chiesto l'operatore al primo turno, senza dare al bot la possibilità di rispondere.", sub: `${fmt(4496)} richieste operatore al 1° turno`, c: textLight, dd: "0" },
             ].map((card, i) => (
               <div key={i} style={{ background: white, border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", borderLeft: `5px solid ${card.c}` }}>
                 <div style={{ fontSize: "26px", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: card.c }}>{fmt(card.val)}</div>
@@ -446,11 +445,11 @@ export default function App() {
             <div style={{ border: `2px solid ${navy}`, borderRadius: "12px", padding: "1.5rem", marginBottom: "1.5rem", background: `${paleNavy}40` }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, color: navy, margin: "0 0 6px" }}>Approfondimento: {fmt(7874)} conversazioni gestite interamente</h3>
               <p style={{ fontSize: "13px", color: textMid, margin: "0 0 1.25rem", lineHeight: 1.6 }}>
-                Il bot ha ricevuto la richiesta, ha risposto e ha concluso la conversazione. Il cliente non ha avuto bisogno di un operatore. In media le conversazioni chiuse dal bot durano 1,8 turni — il bot è rapido ed efficiente.
+                Il bot ha ricevuto la richiesta, ha risposto e ha concluso la conversazione. L'ospite non ha avuto bisogno di un operatore. In media le conversazioni chiuse dal bot durano 1,8 turni — il bot è rapido ed efficiente.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px", marginBottom: "1.25rem" }}>
                 <Metric value={fmt(2518)} label="Chiuse dal bot" sub="Il bot ha fornito le informazioni" />
-                <Metric value={fmt(5356)} label="Chiuse dal cliente" sub="Info ricevute, cliente chiude" />
+                <Metric value={fmt(5356)} label="Chiuse dall'ospite" sub="Info ricevute, ospite chiude" />
                 <Metric value="1,8" label="Turni medi (chiuse dal bot)" sub="Conversazioni rapide" />
                 <Metric value={fmt(Math.round(7874/25))} label="Al giorno" sub="Media su 25 giorni" />
               </div>
@@ -481,14 +480,14 @@ export default function App() {
                 </div>
               </div>
               <ExBlock title="Esempi reali di conversazioni gestite dal bot" items={[
-                { tag: "Blocco carta", text: "\"Ho perso la carta di credito, devo bloccarla subito\" → il bot identifica il tipo di carta → \"Ho proceduto al blocco immediato della sua carta Visa. Riceverà un SMS di conferma. Desidera richiedere una nuova carta?\" 2 turni, risolta." },
-                { tag: "Saldo", text: "\"Vorrei sapere il saldo del mio conto corrente\" → il bot verifica l'identità → \"Il suo saldo disponibile è di 3.245,67 euro. L'ultimo movimento registrato è un bonifico in uscita di 180 euro.\" 2 turni." },
-                { tag: "Bonifico", text: "\"Devo fare un bonifico SEPA, qual è il limite giornaliero?\" → il bot: \"Il limite per i bonifici SEPA online è di 15.000 euro giornalieri. Per importi superiori può recarsi in filiale o contattare il suo consulente.\"" },
-                { tag: "Info conto", text: "\"Quali sono i costi del mio conto corrente?\" → il bot identifica il prodotto → \"Il suo conto ha un canone di 4 euro/mese con imposta di bollo inclusa. Le operazioni online sono gratuite.\"" },
-                { tag: "Carta", text: "\"Qual è il PIN della mia carta?\" → il bot: \"Per motivi di sicurezza non posso comunicare il PIN. Può recuperarlo tramite l'app o richiederne uno nuovo in filiale. Posso aiutarla con altro?\" 1 turno." },
+                { tag: "Check-in", text: "\"Ho una prenotazione per stasera a nome Rossi, a che ora posso fare il check-in?\" → il bot identifica la prenotazione → \"Check-in disponibile dalle 15:00. La sua suite deluxe al terzo piano è pronta. Desidera prenotare il transfer dall'aeroporto?\" 2 turni, risolta." },
+                { tag: "Spa", text: "\"Vorrei prenotare un massaggio per domani mattina\" → il bot verifica disponibilità → \"Ho prenotato il massaggio rilassante domani alle 10:00 nella spa. Durata 60 minuti. Desidera aggiungere un trattamento viso?\" 2 turni." },
+                { tag: "Prenotazione", text: "\"Vorrei sapere la disponibilità per il weekend del 15 marzo\" → il bot: \"Abbiamo disponibilità nella suite deluxe a 450€/notte e nella junior suite a 320€/notte, entrambe con colazione inclusa.\"" },
+                { tag: "Ristorazione", text: "\"A che ora apre il ristorante per la cena?\" → il bot: \"Il ristorante gourmet è aperto dalle 19:30 alle 22:30. Posso prenotare un tavolo per lei?\"" },
+                { tag: "Eventi", text: "\"Quali attività ci sono per i bambini questo weekend?\" → il bot: \"Questo weekend abbiamo il kids club dalle 9 alle 17, lezione di nuoto e laboratorio di cucina. Posso iscrivere i suoi bambini?\" 1 turno." },
               ]} />
               <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
-                <strong>Il bot eccelle sul blocco carta ({fmt(1291)} gestite), bonifici e pagamenti ({fmt(1087)}) e home banking ({fmt(824)}).</strong> Il servizio più richiesto nelle conversazioni chiuse dal bot è la carta di credito (234), seguita dal conto corrente (198) e home banking (156).
+                <strong>Il bot eccelle su check-in/check-out ({fmt(1291)} gestite), prenotazioni e disponibilità ({fmt(1087)}) e servizi in camera ({fmt(824)}).</strong> Il servizio più richiesto nelle conversazioni chiuse dal bot è suite/camere (234), seguito dal ristorante gourmet (198) e spa (156).
               </div>
             </div>
           )}
@@ -498,13 +497,13 @@ export default function App() {
             <div style={{ border: `2px solid ${orange}`, borderRadius: "12px", padding: "1.5rem", marginBottom: "1.5rem", background: `${paleOrange}40` }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, color: orange, margin: "0 0 6px" }}>Approfondimento: {fmt(6124)} conversazioni dove il bot ha interagito</h3>
               <p style={{ fontSize: "13px", color: textMid, margin: "0 0 1.25rem", lineHeight: 1.6 }}>
-                In queste conversazioni il bot ha risposto alle richieste del cliente o ha tentato di farlo, ma il cliente ha chiesto comunque di parlare con un operatore. I motivi sono diversi: in {fmt(3968)} casi il cliente ha scelto volontariamente l'operatore dopo aver ricevuto risposta, in {fmt(1562)} il bot non aveva l'informazione nella knowledge base, e in {fmt(594)} il bot non ha capito la richiesta.
+                In queste conversazioni il bot ha risposto alle richieste dell'ospite o ha tentato di farlo, ma l'ospite ha chiesto comunque di parlare con un operatore. I motivi sono diversi: in {fmt(3968)} casi l'ospite ha scelto volontariamente l'operatore dopo aver ricevuto risposta, in {fmt(1562)} il bot non aveva l'informazione nella knowledge base, e in {fmt(594)} il bot non ha capito la richiesta.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px", marginBottom: "1.25rem" }}>
-                <Metric value={fmt(3968)} label="Scelta cliente dopo risposta" sub="Il bot ha risposto correttamente" />
+                <Metric value={fmt(3968)} label="Scelta ospite dopo risposta" sub="Il bot ha risposto correttamente" />
                 <Metric value={fmt(1562)} label="Info mancanti nella KB" sub="Il bot ha capito ma non aveva la risposta" />
                 <Metric value={fmt(594)} label="Incomprensioni linguistiche" sub="Il bot non ha capito la richiesta" />
-                <Metric value="91,2%" label="Risposte pertinenti" sub={`Su ${fmt(3620)} valutate (scelta cliente)`} />
+                <Metric value="91,2%" label="Risposte pertinenti" sub={`Su ${fmt(3620)} valutate (scelta ospite)`} />
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "1.25rem" }}>
                 <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1.25rem", background: white }}>
@@ -533,12 +532,12 @@ export default function App() {
                 </div>
               </div>
               <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1.25rem", marginBottom: "1.25rem", background: white }}>
-                <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Perché il cliente chiede l'operatore dopo la risposta del bot</div>
+                <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Perché l'ospite chiede l'operatore dopo la risposta del bot</div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "10px" }}>
                   {[
-                    { v: fmt(3658), l: "Richiesta diretta", pct: "92,2%", desc: "Il cliente vuole parlare con una persona" },
+                    { v: fmt(3658), l: "Richiesta diretta", pct: "92,2%", desc: "L'ospite vuole parlare con una persona" },
                     { v: fmt(167), l: "Conferma umana", pct: "4,2%", desc: "Vuole conferma di ciò che ha detto il bot" },
-                    { v: fmt(143), l: "Consulente dedicato", pct: "3,6%", desc: "Chiede il proprio consulente per nome" },
+                    { v: fmt(143), l: "Servizio personalizzato", pct: "3,6%", desc: "Chiede un servizio su misura o dedicato" },
                   ].map((m, i) => (
                     <div key={i} style={{ background: paleNavy, borderRadius: "8px", padding: "12px" }}>
                       <div style={{ fontSize: "20px", fontWeight: 600, fontFamily: "'JetBrains Mono', monospace", color: navy }}>{m.v}</div>
@@ -548,15 +547,15 @@ export default function App() {
                   ))}
                 </div>
               </div>
-              <ExBlock title="Esempi reali: il bot risponde, il cliente sceglie l'operatore" items={[
-                { tag: "Mutuo", text: "\"Vorrei informazioni sulla surroga del mutuo\" → il bot risponde con le condizioni generali → il cliente chiede dettagli specifici sul suo caso → \"Per una valutazione personalizzata le consiglio di parlare con un consulente. La metto in contatto?\" → \"Sì.\"" },
-                { tag: "Investimenti", text: "\"Ho un BTP in scadenza, cosa mi consigliate?\" → il bot: \"Per consulenza sugli investimenti è necessario parlare con il suo consulente dedicato. Posso metterla in contatto?\" → il cliente accetta." },
-                { tag: "Conto", text: "\"Vorrei chiudere il mio conto corrente\" → il bot spiega la procedura generale → il cliente insiste: \"Voglio parlare con qualcuno per i dettagli\" → trasferimento." },
-                { tag: "Carta", text: "\"Mi hanno addebitato un importo che non riconosco sulla carta\" → il bot: \"Per contestare un addebito non riconosciuto, è necessario compilare un modulo con un operatore\" → trasferimento." },
-                { tag: "Prestito", text: "\"Quanto posso ottenere con un prestito personale?\" → il bot fornisce range generali → il cliente vuole una simulazione personalizzata → \"Le passo un consulente dedicato\"." },
+              <ExBlock title="Esempi reali: il bot risponde, l'ospite sceglie l'operatore" items={[
+                { tag: "Suite", text: "\"Vorrei organizzare una proposta di matrimonio nella suite presidenziale\" → il bot risponde con opzioni generali → l'ospite vuole dettagli personalizzati → \"Per un'esperienza su misura le consiglio di parlare con il nostro wedding planner. La metto in contatto?\"" },
+                { tag: "Concierge", text: "\"Ho bisogno di un elicottero privato per raggiungere la costiera amalfitana domani\" → il bot: \"Per prenotazioni di trasporti esclusivi è necessario parlare con il concierge dedicato.\" → l'ospite accetta." },
+                { tag: "Reclamo", text: "\"La pulizia della camera non era all'altezza, voglio parlare con il direttore\" → il bot: \"Mi scuso per l'inconveniente. Per gestire al meglio la sua segnalazione, la metto in contatto con il guest relations manager\" → trasferimento." },
+                { tag: "Tariffe", text: "\"Vorrei sapere se è possibile avere un upgrade alla suite con vista mare\" → il bot fornisce tariffe generali → l'ospite vuole negoziare → \"Le passo il nostro reservations manager per valutare le migliori opzioni.\"" },
+                { tag: "Spa", text: "\"Vorrei un programma personalizzato di 3 giorni con trattamenti specifici\" → il bot fornisce pacchetti standard → l'ospite vuole personalizzazione → \"Le passo la spa manager.\"" },
               ]} />
               <div style={{ background: paleOrange, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: "#7a5500", lineHeight: 1.6, borderLeft: `4px solid ${orange}` }}>
-                <strong>L'assistenza tecnica digitale domina (612 casi).</strong> Seguono home banking (478) e investimenti (312). Sono argomenti dove il cliente cerca conferma umana o consulenza personalizzata — non un fallimento del bot. L'home banking è il servizio più menzionato (267 volte).
+                <strong>L'assistenza tecnica digitale domina (612 casi).</strong> Seguono servizi in camera (478) e concierge (312). Sono argomenti dove l'ospite cerca conferma umana o servizio personalizzato — non un fallimento del bot. I servizi in camera sono i più menzionati (267 volte).
               </div>
             </div>
           )}
@@ -566,7 +565,7 @@ export default function App() {
             <div style={{ border: `2px solid ${textLight}`, borderRadius: "12px", padding: "1.5rem", marginBottom: "1.5rem", background: `${paleNavy}40` }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, color: navy, margin: "0 0 6px" }}>Approfondimento: {fmt(4496)} conversazioni — operatore al primo turno</h3>
               <p style={{ fontSize: "13px", color: textMid, margin: "0 0 1.25rem", lineHeight: 1.6 }}>
-                In queste conversazioni il cliente ha chiesto immediatamente di parlare con un operatore, senza dare al bot nessuna possibilità di rispondere. Non è un limite del bot — è una scelta del cliente.
+                In queste conversazioni l'ospite ha chiesto immediatamente di parlare con un operatore, senza dare al bot nessuna possibilità di rispondere. Non è un limite del bot — è una scelta dell'ospite.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "10px", marginBottom: "1.25rem" }}>
                 <Metric value={fmt(4496)} label="Totale richieste al 1° turno" sub={`${pct(4496, T)}% di tutte le conversazioni`} />
@@ -575,7 +574,7 @@ export default function App() {
               </div>
               <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1.25rem", marginBottom: "1.25rem", background: white }}>
                 <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "4px" }}>Operatore al primo turno: perché lo chiedono</div>
-                <div style={{ fontSize: "12px", color: textLight, marginBottom: "14px" }}>{fmt(4496)} conversazioni — il cliente non ha interagito col bot</div>
+                <div style={{ fontSize: "12px", color: textLight, marginBottom: "14px" }}>{fmt(4496)} conversazioni — l'ospite non ha interagito col bot</div>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={catImmIntents} layout="vertical" margin={{ left: 10, right: 16 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={paleNavy} horizontal={false} />
@@ -587,26 +586,26 @@ export default function App() {
                 </ResponsiveContainer>
               </div>
               <ExBlock title="Esempi: richiesta immediata di operatore" items={[
-                { tag: "Senza motivo", text: "\"Devo parlare con un operatore.\" — primo e unico messaggio. Il bot risponde: \"Non ho trovato risultati pertinenti. Ti metto in contatto con un operatore.\"" },
-                { tag: "Filiale", text: "\"Vorrei parlare con la filiale di Via Roma\" — il cliente vuole essere collegato a una filiale specifica. Il bot trasferisce subito." },
-                { tag: "Consulente", text: "\"Ho bisogno di parlare con il dottor Rossi\" — richiesta di un consulente per nome. Il bot: \"Certamente, la metto subito in contatto con un operatore.\"" },
-                { tag: "Con motivo", text: "\"Vorrei parlare con un operatore per un problema col mutuo\" — il bot aveva chiesto come aiutare, ma il cliente vuole direttamente il contatto umano." },
-                { tag: "Reclamo", text: "\"Devo fare un reclamo, passatemi qualcuno\" — il cliente specifica il motivo ma non dà al bot nessuna possibilità. Il bot: \"La metto subito in contatto.\"" },
+                { tag: "Senza motivo", text: "\"Devo parlare con la reception.\" — primo e unico messaggio. Il bot risponde: \"Non ho trovato risultati pertinenti. Ti metto in contatto con la reception.\"" },
+                { tag: "Receptionist", text: "\"Vorrei parlare con il receptionist del piano executive\" — l'ospite vuole essere collegato a una persona specifica. Il bot trasferisce subito." },
+                { tag: "Concierge", text: "\"Ho bisogno di parlare con il concierge Marco\" — richiesta di un concierge per nome. Il bot: \"Certamente, la metto subito in contatto con un operatore.\"" },
+                { tag: "Con motivo", text: "\"Vorrei parlare con qualcuno per un problema con la prenotazione del ristorante\" — l'ospite vuole direttamente il contatto umano." },
+                { tag: "Reclamo", text: "\"Devo fare un reclamo sull'aria condizionata, passatemi qualcuno\" — l'ospite specifica il motivo ma non dà al bot nessuna possibilità. Il bot: \"La metto subito in contatto.\"" },
               ]} />
               <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${textLight}` }}>
-                <strong>Queste {fmt(4496)} chiamate rappresentano il 24,0% del totale.</strong> Il cliente decide di parlare con un operatore prima ancora di sapere cosa può fare il bot. Migliorare il messaggio di benvenuto e comunicare le capacità del voicebot è il modo più diretto per ridurre questa percentuale.
+                <strong>Queste {fmt(4496)} chiamate rappresentano il 24,0% del totale.</strong> L'ospite decide di parlare con un operatore prima ancora di sapere cosa può fare il bot. Migliorare il messaggio di benvenuto e comunicare le capacità del voicebot è il modo più diretto per ridurre questa percentuale.
               </div>
             </div>
           )}
 
           <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
-            <strong>Lettura chiave:</strong> nelle prime due categorie il bot ha effettivamente lavorato — ha risposto o tentato di rispondere. Questo avviene nel <strong>74,7% delle chiamate</strong> ({fmt(7874 + 6124)} su {fmt(T)}). Nella terza, {fmt(4496)} sono clienti che chiedono l'operatore come prima cosa: non è un limite del bot, è una scelta del cliente.
+            <strong>Lettura chiave:</strong> il bot ha effettivamente lavorato — ha risposto o tentato di rispondere. Questo avviene nel <strong>74,7% delle chiamate</strong> ({fmt(7874 + 6124)} su {fmt(T)}). Nella terza, {fmt(4496)} sono ospiti che chiedono la reception come prima cosa: non è un limite del bot, è una scelta dell'ospite.
           </div>
 
           <div style={{ display: "flex", gap: "12px", alignItems: "flex-start", marginTop: "12px", padding: "12px 16px", background: white, border: `1px solid ${paleNavy}`, borderRadius: "10px" }}>
             <div style={{ fontSize: "12px", fontFamily: "'JetBrains Mono', monospace", color: textLight, minWidth: "fit-content", marginTop: "1px" }}>1,3%</div>
             <div style={{ fontSize: "13px", color: textMid, lineHeight: 1.6 }}>
-              <strong style={{ color: textDark }}>Abbandoni ({fmt(248)} conversazioni):</strong> chiamate in cui il cliente non ha interagito — conversazioni vuote ({fmt(125)}), saluti senza richiesta ({fmt(92)}), interruzioni precoci ({fmt(23)}) o silenzi ({fmt(8)}). Un tasso fisiologico e molto basso, indice di una buona esperienza iniziale del voicebot.
+              <strong style={{ color: textDark }}>Abbandoni ({fmt(248)} conversazioni):</strong> chiamate in cui l'ospite non ha interagito — conversazioni vuote ({fmt(125)}), saluti senza richiesta ({fmt(92)}), interruzioni precoci ({fmt(23)}) o silenzi ({fmt(8)}). Un tasso fisiologico e molto basso, indice di una buona esperienza iniziale del voicebot.
             </div>
           </div>
         </div>
@@ -615,7 +614,7 @@ export default function App() {
         {/* ═══ 2. ARGOMENTI ═══ */}
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>2. Su quali argomenti il bot è più efficace</h2>
-          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Per ogni tipo di richiesta, quante vengono gestite interamente dal bot, quante parzialmente (il bot risponde ma il cliente chiede l'operatore) e quante non vengono gestite.</p>
+          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Per ogni tipo di richiesta, quante vengono gestite interamente dal bot, quante parzialmente (il bot risponde ma l'ospite chiede l'operatore) e quante non vengono gestite.</p>
 
           <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", overflow: "hidden", marginBottom: "1.5rem" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
@@ -676,7 +675,7 @@ export default function App() {
           </div>
 
           <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${orange}` }}>
-            <strong>Il bot gestisce interamente il 95% delle richieste di blocco carta, il 94% su saldo e movimenti, e l'87% su info carte e info conto.</strong> Per l'assistenza tecnica digitale il bot risponde nel 91% dei casi (43% interamente + 48% parzialmente), ma il cliente preferisce spesso la conferma di una persona.
+            <strong>Il bot gestisce interamente il 95% delle richieste di check-in/check-out, il 94% su spa e wellness, e l'87% su eventi e ristorazione.</strong> Per l'assistenza tecnica digitale il bot risponde nel 91% dei casi (43% interamente + 48% parzialmente), ma l'ospite preferisce spesso la conferma di una persona.
           </div>
         </div>
 
@@ -685,7 +684,7 @@ export default function App() {
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>3. Cosa significa "incomprensione" in una conversazione</h2>
           <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>
-            Un'incomprensione si verifica quando il bot non riesce a capire cosa ha detto il cliente — per esempio un codice IBAN pronunciato a voce, un nome di prodotto finanziario non standard, o una richiesta formulata in modo ambiguo. Non tutte le incomprensioni portano a un trasferimento: in molti casi il bot si riprende e conclude comunque la conversazione.
+            Un'incomprensione si verifica quando il bot non riesce a capire cosa ha detto l'ospite — per esempio un numero di camera pronunciato a voce in modo confuso, un nome di trattamento spa non standard, o una richiesta formulata in modo ambiguo. Non tutte le incomprensioni portano a un trasferimento: in molti casi il bot si riprende e conclude comunque la conversazione.
           </p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "12px", marginBottom: "1.5rem" }}>
@@ -762,13 +761,13 @@ export default function App() {
           <div style={{ border: `2px solid ${red}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "1.5rem", background: `${red}08` }}>
             <div style={{ fontSize: "14px", fontWeight: 600, color: red, marginBottom: "8px" }}>Focus: 3+ incomprensioni consecutive → trasferimento forzato</div>
             <p style={{ fontSize: "13px", color: textMid, lineHeight: 1.6, margin: "0 0 1rem" }}>
-              Quando il bot non riesce a capire il cliente per 3 volte di seguito, la conversazione viene trasferita automaticamente a un operatore. Questo è avvenuto in <strong style={{ color: red }}>{fmt(287)} conversazioni</strong> — l'1,5% del totale.
+              Quando il bot non riesce a capire l'ospite per 3 volte di seguito, la conversazione viene trasferita automaticamente a un operatore. Questo è avvenuto in <strong style={{ color: red }}>{fmt(287)} conversazioni</strong> — l'1,5% del totale.
             </p>
             <div style={{ fontSize: "13px", fontWeight: 600, color: navy, marginBottom: "8px" }}>Argomenti più frequenti nei trasferimenti forzati:</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "8px", marginBottom: "1rem" }}>
               {[
-                { l: "Mutui/prestiti", v: 82 }, { l: "Op. senza motivo", v: 67 },
-                { l: "Home banking", v: 52 }, { l: "Altro", v: 46 }, { l: "Consulente", v: 40 },
+                { l: "Spa/wellness", v: 82 }, { l: "Op. senza motivo", v: 67 },
+                { l: "Servizi camera", v: 52 }, { l: "Altro", v: 46 }, { l: "Concierge", v: 40 },
               ].map((item, i) => (
                 <div key={i} style={{ background: white, border: `1px solid ${paleNavy}`, borderRadius: "8px", padding: "10px", textAlign: "center" }}>
                   <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "18px", fontWeight: 600, color: navy }}>{item.v}</div>
@@ -779,23 +778,23 @@ export default function App() {
           </div>
 
           <ExBlock title="Esempi: 1 incomprensione, il bot si riprende e gestisce" items={[
-            { tag: "Carta", text: "\"Ho la carta che non funziona al bancomat\" → il bot: \"Può specificare il tipo di carta?\" → il cliente spiega: \"Carta Visa di debito\" → il bot capisce e guida il cliente nella procedura di sblocco." },
-            { tag: "Bonifico", text: "\"Devo mandare un bonifico a un IBAN straniero, I-T-6-0...\" → il bot non riconosce l'IBAN dettato → chiede di ripetere → il cliente detta più lentamente → il bot riconosce l'IBAN corretto e conferma le modalità." },
-            { tag: "Conto", text: "\"Vorrei sapere se il conto deposito rendimento\" → il bot: \"Non ho capito, può riformulare?\" → \"Il tasso del conto deposito vincolato\" → il bot capisce e fornisce le informazioni sul tasso attuale." },
+            { tag: "Camera", text: "\"Il minibar della camera non funziona, la serratura è bloccata\" → il bot: \"Può specificare il numero di camera?\" → l'ospite: \"Camera 312, terzo piano\" → il bot capisce e invia la manutenzione." },
+            { tag: "Prenotazione", text: "\"Vorrei prenotare per il ventitré marzo, due notti con la mezza pensione\" → il bot non riconosce \"mezza pensione\" → chiede di riformulare → \"Con cena inclusa\" → il bot capisce e conferma." },
+            { tag: "Ristorazione", text: "\"C'è il menù degustazione con abbinamento vini?\" → il bot: \"Non ho capito, può riformulare?\" → \"Il percorso gastronomico con i vini\" → il bot capisce e fornisce informazioni." },
           ]} />
           <ExBlock title="Esempi: 2 incomprensioni, esito misto" items={[
-            { tag: "Mutuo", text: "\"Vorrei sapere il piano di ammortamento del mutuo contratto nel duemiladiciassette\" → il bot: \"Non ho trovato il suo mutuo\" → \"L'ho fatto nella filiale di Via Garibaldi\" → il bot non riesce ancora a trovare i dati. La pronuncia vocale dell'anno crea ambiguità." },
-            { tag: "Home banking", text: "\"Non riesco ad accedere all'app, mi dice errore centoventitre\" → il bot cerca il codice errore → non lo trova → il cliente ripete \"errore 123\" → il bot trova la soluzione e guida il reset delle credenziali." },
+            { tag: "Spa", text: "\"Vorrei il trattamento con le pietre calde fatto dalla signora Anna la settimana scorsa\" → il bot cerca il trattamento → non trova \"signora Anna\" → l'ospite ripete → il bot trova il trattamento hot stone ma non il terapista specifico." },
+            { tag: "Camera", text: "\"Non riesco a collegare il bluetooth alla smart TV, mi dà errore centoventitré\" → il bot cerca codice errore → non lo trova → ripete → trova soluzione e guida il reset." },
           ]} />
           <ExBlock title="Esempi: 3+ incomprensioni → trasferimento forzato" items={[
-            { tag: "Prestito", text: "\"Vorrei sapere quanto manca per finire di pagare il prestito fatto a nome di mia moglie\" → il bot chiede codice contratto → il cliente non lo ha → dopo 3+ tentativi: \"Le passo un operatore che potrà verificare con i suoi dati anagrafici.\"" },
-            { tag: "Mutuo", text: "\"Ho bisogno di rinegoziare il tasso del mutuo, attualmente ho l'euribor più zero virgola settanta\" → il bot non riesce a interpretare le condizioni → ripete la richiesta 3 volte → \"La metto in contatto con un consulente mutui.\"" },
-            { tag: "Investimenti", text: "\"Vorrei vendere le azioni Enel che ho nel deposito titoli numero quarantadue barra centoventitré\" → il bot non riconosce il formato del numero deposito → dopo 3 incomprensioni → trasferimento a operatore." },
-            { tag: "Home banking", text: "\"L'OTP non arriva sul cellulare con il numero che inizia per tre tre otto\" → il bot cerca di verificare → non riesce a validare il formato → chiede ripetutamente → trasferimento dopo 3+ incomprensioni." },
+            { tag: "Suite", text: "\"Vorrei prenotare la suite che abbiamo avuto l'anno scorso, quella al quinto piano con la terrazza privata e vista mare, prenotata a nome di mia moglie\" → il bot non riesce a identificare la prenotazione storica → 3+ tentativi → \"La metto in contatto con il nostro reservations manager.\"" },
+            { tag: "Spa", text: "\"Ho bisogno di rinegoziare il pacchetto wellness, attualmente ho il programma gold plus con lo sconto corporate del trenta percento\" → il bot non interpreta le condizioni → 3 tentativi → \"La metto in contatto con la spa manager.\"" },
+            { tag: "Concierge", text: "\"Vorrei prenotare il ristorante stellato a via dei Fori quarantadue barra centoventitré\" → il bot non riconosce l'indirizzo → 3 incomprensioni → trasferimento." },
+            { tag: "Tecnica", text: "\"Il codice WiFi non funziona, quello che inizia per hotel dash tre tre otto\" → il bot non riesce a validare → 3+ incomprensioni → trasferimento." },
           ]} />
 
           <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
-            <strong>Il bot recupera nel 55% dei casi con incomprensioni.</strong> Su {fmt(2412)} conversazioni con almeno un'incomprensione, {fmt(1318)} vengono comunque gestite senza operatore. Le incomprensioni che portano a trasferimento forzato (3+ consecutive) sono solo {fmt(287)}, l'1,5% del totale. I casi più critici riguardano mutui e prestiti (82) e home banking (52) — spesso legati a codici IBAN, numeri di contratto o codici errore difficili da pronunciare.
+            <strong>Il bot recupera nel 55% dei casi con incomprensioni.</strong> Su {fmt(2412)} conversazioni con almeno un'incomprensione, {fmt(1318)} vengono comunque gestite senza operatore. Le incomprensioni che portano a trasferimento forzato (3+ consecutive) sono solo {fmt(287)}, l'1,5% del totale. I casi più critici riguardano spa/wellness (82) e servizi camera (52) — spesso legati a numeri di camera, codici prenotazione o nomi di trattamenti difficili da pronunciare.
           </div>
         </div>
 
@@ -803,11 +802,11 @@ export default function App() {
         {/* ═══ 4. STRATEGIE DI WORKFLOW ═══ */}
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>4. Strategie di workflow</h2>
-          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Il voicebot funziona e risponde ai vostri clienti. Il passo successivo è decidere insieme come gestire tre situazioni specifiche.</p>
+          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Il voicebot funziona e risponde ai vostri ospiti. Il passo successivo è decidere insieme come gestire tre situazioni specifiche.</p>
           {[
-            { letter: "A", q: "Quando il cliente chiede subito l'operatore", ctx: `Succede nel 24,0% delle chiamate (${fmt(4496)}). Il cliente non dà al bot la possibilità di rispondere.`, opt: "Il bot deve trasferire subito? Oppure chiedere prima il motivo della chiamata e provare a rispondere?", c: navy },
-            { letter: "B", q: "Quando il bot risponde ma il cliente vuole comunque l'operatore", ctx: `Succede in ${fmt(3968)} chiamate. Il bot ha dato le informazioni (nel 91% dei casi in modo pertinente), ma il cliente preferisce conferma umana o consulenza personalizzata.`, opt: "Il bot deve trasferire? Proporre un appuntamento in filiale? Chiedere se serve qualcos'altro?", c: orange },
-            { letter: "C", q: "Quando il bot non ha l'informazione richiesta", ctx: `Succede in ${fmt(1562)} chiamate. Il bot capisce la domanda ma non trova la risposta nella knowledge base.`, opt: "Il bot deve trasferire direttamente? Suggerire l'area riservata online? Proporre il contatto via email con il consulente?", c: red },
+            { letter: "A", q: "Quando l'ospite chiede subito l'operatore", ctx: `Succede nel 24,0% delle chiamate (${fmt(4496)}). L'ospite non dà al bot la possibilità di rispondere.`, opt: "Il bot deve trasferire subito? Oppure chiedere prima il motivo della chiamata e provare a rispondere?", c: navy },
+            { letter: "B", q: "Quando il bot risponde ma l'ospite vuole comunque l'operatore", ctx: `Succede in ${fmt(3968)} chiamate. Il bot ha dato le informazioni (nel 91% dei casi in modo pertinente), ma l'ospite preferisce conferma umana o servizio personalizzato.`, opt: "Il bot deve trasferire? Proporre una prenotazione online? Chiedere se serve qualcos'altro?", c: orange },
+            { letter: "C", q: "Quando il bot non ha l'informazione richiesta", ctx: `Succede in ${fmt(1562)} chiamate. Il bot capisce la domanda ma non trova la risposta nella knowledge base.`, opt: "Il bot deve trasferire direttamente? Suggerire l'app dell'hotel? Proporre il contatto via email con il guest relations?", c: red },
           ].map((s, i) => (
             <div key={i} style={{ background: white, border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "12px", borderLeft: `5px solid ${s.c}` }}>
               <div style={{ display: "flex", gap: "16px" }}>
@@ -833,32 +832,32 @@ export default function App() {
             {[
               { n: "1", tag: "Soft", c: "#2e86c1", t: "Dissuasione gentile del trasferimento", points: [
                 "Il bot propone più volte l'interazione prima di trasferire",
-                "Comunica al cliente i possibili tempi di attesa per l'operatore",
+                "Comunica all'ospite i possibili tempi di attesa per l'operatore",
                 "Suggerisce le alternative disponibili (\"Posso aiutarla subito con molte richieste, vuole provare?\")",
                 "Impatto atteso: riduzione del 10-15% dei trasferimenti immediati",
               ]},
               { n: "2", tag: "Media", c: orange, t: "Interazione minima obbligatoria", points: [
-                "Il cliente non può parlare con l'operatore se non dopo almeno 3 interazioni positive col voicebot",
+                "L'ospite non può parlare con l'operatore se non dopo almeno 3 interazioni positive col voicebot",
                 "Il bot dimostra le sue capacità prima di cedere il controllo",
-                "Il cliente che ha un motivo specifico viene comunque trasferito, ma dopo aver visto cosa può fare il bot",
+                "L'ospite che ha un motivo specifico viene comunque trasferito, ma dopo aver visto cosa può fare il bot",
                 "Impatto atteso: riduzione del 20-30% dei trasferimenti, con aumento della soddisfazione",
               ]},
               { n: "3", tag: "Hard", c: red, t: "Disabilitazione trasferimento diretto", points: [
                 "Il trasferimento diretto all'operatore viene disabilitato",
                 "Il bot gestisce tutte le richieste, trasferendo solo per limiti oggettivi (KB miss, incomprensioni)",
-                "Il cliente viene guidato verso soluzioni alternative per le richieste non gestibili",
+                "L'ospite viene guidato verso soluzioni alternative per le richieste non gestibili",
                 "Impatto atteso: drastica riduzione dei trasferimenti, richiede KB molto completa",
               ]},
               { n: "4", tag: "Asincrono", c: navy, t: "Gestione asincrona delle richieste", points: [
-                "a) Raccolta richiesta per gestione in backoffice: \"Lasci un messaggio e un consulente la richiamerà\"",
-                "b) Notifica WhatsApp/SMS: \"Le scriviamo appena il consulente si libera\"",
-                "c) Prenotazione appuntamento: il cliente prenota uno slot in filiale o in videocall",
-                "d) Reindirizzamento area riservata: \"Può completare questa operazione dalla sua area personale online\"",
+                "a) Raccolta richiesta per gestione in backoffice: \"Lasci un messaggio e il concierge la richiamerà\"",
+                "b) Notifica WhatsApp/SMS: \"Le scriviamo appena il concierge si libera\"",
+                "c) Prenotazione appuntamento: l'ospite prenota uno slot con il guest relations o il concierge",
+                "d) Reindirizzamento app hotel: \"Può completare questa richiesta dalla nostra app\"",
                 "Impatto atteso: elimina le attese, migliora l'esperienza, riduce il carico in tempo reale",
               ]},
-              { n: "5", tag: "Strutturale", c: "#1a5276", t: "Contact center centralizzato per tutte le filiali", points: [
+              { n: "5", tag: "Strutturale", c: "#1a5276", t: "Contact center centralizzato per tutte le strutture", points: [
                 "Concentrare la gestione telefonica in un unico contact center dedicato",
-                "Il voicebot diventa il primo livello di triage per tutte le filiali",
+                "Il voicebot diventa il primo livello di triage per tutte le strutture",
                 "Gli operatori specializzati gestiscono solo i casi complessi che il bot non può risolvere",
                 "Impatto atteso: standardizzazione del servizio, ottimizzazione delle risorse, dati centralizzati",
               ]},
@@ -969,11 +968,11 @@ export default function App() {
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>7. Piano operativo</h2>
           <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", overflow: "hidden" }}>
             {[
-              { n: "01", t: "Arricchire la knowledge base con prodotti finanziari", d: `Aggiungere informazioni dettagliate su mutui, prestiti, investimenti e assicurazioni. Può risolvere una parte significativa delle ${fmt(1562)} chiamate senza risposta.`, tag: "Priorità alta", c: red },
+              { n: "01", t: "Arricchire la knowledge base con servizi e attività", d: `Aggiungere informazioni dettagliate su spa, ristoranti, escursioni e servizi premium. Può risolvere una parte significativa delle ${fmt(1562)} chiamate senza risposta.`, tag: "Priorità alta", c: red },
               { n: "02", t: "Attivare strategia soft + asincrona (livelli 1+4)", d: "Dissuasione gentile del trasferimento e gestione asincrona con prenotazione appuntamenti. Il primo passo per ridurre i trasferimenti non necessari.", tag: "Priorità alta", c: orange },
               { n: "03", t: "Affinare la pertinenza delle risposte", d: "L'8,8% delle risposte valutate non è pertinente. Migliorando prompt e matching si può alzare la qualità.", tag: "Priorità media", c: orange },
               { n: "04", t: "Configurare i livelli di intervento 2-3", d: "Sulla base dei risultati dei primi interventi, attivare progressivamente i livelli più incisivi.", tag: "Prossimo passo", c: navy },
-              { n: "05", t: "Valutare contact center centralizzato", d: "Analizzare la fattibilità di concentrare la gestione telefonica in un unico contact center per tutte le filiali.", tag: "Medio termine", c: navy },
+              { n: "05", t: "Valutare contact center centralizzato per tutte le strutture", d: "Analizzare la fattibilità di concentrare la gestione telefonica in un unico contact center per tutte le strutture del gruppo.", tag: "Medio termine", c: navy },
             ].map((item, i) => (
               <div key={i} style={{ display: "flex", gap: "16px", padding: "1.25rem", borderTop: i > 0 ? `1px solid ${paleNavy}` : "none", background: i % 2 === 0 ? white : paleNavy }}>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "20px", fontWeight: 700, color: item.c, minWidth: "36px" }}>{item.n}</div>
